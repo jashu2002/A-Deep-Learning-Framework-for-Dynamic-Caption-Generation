@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image-To-Text Intelligence| AI Image Caption Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="gradient-bg"></div>
+    
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <div class="neuron"></div>
+            </div>
+            <div class="logo-text">Image-To-Text Intelligence</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="research.html">Research</a></li>              
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Image-To-Text <span class="gradient-text">Intelligence</span></h1>
+                <p class="subtitle">Transform visuals into words with our deep learning caption generator</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">75<span class="percent">%</span></div>
+                        <div class="stat-label">BLEU-1 Score</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">8K<span class="plus">+</span></div>
+                        <div class="stat-label">Training Images</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">VGG<span class="plus">16</span></div>
+                        <div class="stat-label">CNN Architecture</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="neural-network">
+                    <div class="layer input-layer">
+                        <div class="node"></div>
+                        <div class="node"></div>
+                        <div class="node"></div>
+                        <div class="node"></div>
+                    </div>
+                    <div class="layer hidden-layer">
+                        <div class="node"></div>
+                        <div class="node"></div>
+                        <div class="node"></div>
+                        <div class="node"></div>
+                        <div class="node"></div>
+                        <div class="node"></div>
+                    </div>
+                    <div class="layer output-layer">
+                        <div class="node"></div>
+                        <div class="node"></div>
+                        <div class="node"></div>
+                    </div>
+                    <div class="connections"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="upload-section">
+            <div class="section-header">
+                <h2>Generate <span class="gradient-text">Captions</span></h2>
+                <p>Upload an image and let our AI generate descriptive captions</p>
+            </div>
+            
+            <div class="upload-container">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-visual">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15V3M12 3L7 8M12 3L17 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 15V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="upload-circle"></div>
+                    </div>
+                    <div class="upload-text">
+                        <h3>Drop your image here</h3>
+                        <p>or click to browse files</p>
+                    </div>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+                
+                <div class="preview-container" id="preview-container" hidden>
+                    <div class="preview-header">
+                        <h3>Image Preview</h3>
+                        <button class="btn-change" id="change-img-btn">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 3H8C5.79086 3 4 4.79086 4 7V17C4 19.2091 5.79086 21 8 21H16C18.2091 21 20 19.2091 20 17V7C20 4.79086 18.2091 3 16 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 8V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Change Image
+                        </button>
+                    </div>
+                    <div class="image-preview">
+                        <img id="preview-image" src="/placeholder.svg" alt="Preview">
+                        <div class="image-overlay">
+                            <div class="overlay-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M15 9L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9 9L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-generate" id="generate-btn">
+                        <span class="btn-text">Generate Captions</span>
+                        <span class="btn-icon">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section" id="results-section" hidden>
+            <div class="section-header">
+                <h2>Generated <span class="gradient-text">Captions</span></h2>
+                <p>AI-powered descriptions for your image</p>
+            </div>
+            
+            <div class="loading-container" id="loading-indicator">
+                <div class="brain-loader">
+                    <div class="brain-half left"></div>
+                    <div class="brain-half right"></div>
+                    <div class="synapse s1"></div>
+                    <div class="synapse s2"></div>
+                    <div class="synapse s3"></div>
+                </div>
+                <p class="loading-text">Neural network processing image...</p>
+            </div>
+            
+            <div class="results-container" id="results-container" hidden>
+                <div class="results-grid">
+                    <div class="result-card primary">
+                        <div class="card-header">
+                            <div class="card-badge">Primary Caption</div>
+                            <div class="card-actions">
+                                <button class="btn-copy" data-caption="primary">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M8 4V16C8 17.1046 8.89543 18 10 18H18C19.1046 18 20 17.1046 20 16V7.41421C20 6.88378 19.7893 6.37507 19.4142 6L16 2.58579C15.6249 2.21071 15.1162 2 14.5858 2H10C8.89543 2 8 2.89543 8 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M16 2V6C16 7.10457 16.8954 8 18 8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M4 8V20C4 21.1046 4.89543 22 6 22H14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <p id="primary-caption"></p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="confidence">
+                                <div class="confidence-label">Confidence</div>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidence-fill"></div>
+                                </div>
+                                <div class="confidence-value" id="confidence-value">92%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alternatives-container">
+                        <div class="alternatives-header">
+                            <h3>Alternative Captions</h3>
+                            <div class="alternatives-info">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <circle cx="12" cy="8" r="1" fill="currentColor"/>
+                                </svg>
+                                <span>Different perspectives from our model</span>
+                            </div>
+                        </div>
+                        <div class="alternatives-grid" id="alternative-captions">
+                            <!-- Alternative captions will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="model-metrics">
+                    <h3>Model Performance</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 18L18 20L22 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 15H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M12 9H2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M20 9H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M2 3H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value" id="bleu1">75%</div>
+                                <div class="metric-label">BLEU-1 Score</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value">VGG-16</div>
+                                <div class="metric-label">CNN Architecture</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3H5C3.89543 3 3 3.89543 3 5Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M7 7L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="metric-content">
+                                <div class="metric-value">LSTM</div>
+                                <div class="metric-label">Caption Generator</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-section">
+            <div class="section-header">
+                <h2>Our <span class="gradient-text">Technology</span></h2>
+                <p>Powered by state-of-the-art deep learning models</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M3 9H21" stroke="currentColor" stroke-width="2"/>
+                            <path d="M9 21L9 9" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>CNN Feature Extraction</h3>
+                    <p>Our system uses a pre-trained VGG-16 model to extract rich visual features from images, identifying objects, scenes, and their relationships.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>LSTM Caption Generation</h3>
+                    <p>Long Short-Term Memory networks process the extracted features and generate natural language descriptions that accurately describe the image content.</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 16V8.00002C20.9996 7.6493 20.9071 7.30483 20.7315 7.00119C20.556 6.69754 20.3037 6.44539 20 6.27002L13 2.27002C12.696 2.09449 12.3511 2.00208 12 2.00208C11.6489 2.00208 11.304 2.09449 11 2.27002L4 6.27002C3.69626 6.44539 3.44398 6.69754 3.26846 7.00119C3.09294 7.30483 3.00036 7.6493 3 8.00002V16C3.00036 16.3508 3.09294 16.6952 3.26846 16.9989C3.44398 17.3025 3.69626 17.5547 4 17.73L11 21.73C11.304 21.9056 11.6489 21.998 12 21.998C12.3511 21.998 12.696 21.9056 13 21.73L20 17.73C20.3037 17.5547 20.556 17.3025 20.7315 16.9989C20.9071 16.6952 20.9996 16.3508 21 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3.27002 6.96002L12 12.01L20.73 6.96002" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 22.08V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Flickr8k Dataset</h3>
+                    <p>Trained on a diverse dataset of 8,000 images with 5 captions each, our model has learned to understand a wide variety of scenes and contexts.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <div class="neuron"></div>
+                </div>
+                <div class="logo-text">Image-To-Text Intelligence: A Deep Learning Framework for
+                    Dynamic Caption Generation</div>
+            </div>
+            <p class="footer-tagline">Transforming visual content into descriptive language</p>
+            <div class="footer-credits">
+                <p>&copy; 2025 Developed by Shaik Mohammed Jany, Tedla Saiprathap, Kottapalli Jashwanth raj, Shaik riyaz, Guntupalli Gopikrishna, and Bolla Jhansi Vazram</p>
+                <p>Department of CSE (Artificial Intelligence), Narasaraopeta Engineering College</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
